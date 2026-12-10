@@ -38,10 +38,24 @@ pipeline {
 
     post {
         always {
+            junit(
+                testResults: 'test-results/results.xml',
+                allowEmptyResults: true
+            )
+
             archiveArtifacts(
                 artifacts: 'playwright-report/**, test-results/**',
                 allowEmptyArchive: true
             )
+
+            publishHTML(target: [
+                reportDir: 'playwright-report',
+                reportFiles: 'index.html',
+                reportName: 'Playwright HTML Report',
+                keepAll: true,
+                alwaysLinkToLastBuild: true,
+                allowMissing: true
+            ])
         }
     }
 }
