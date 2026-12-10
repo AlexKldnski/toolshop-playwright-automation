@@ -36,7 +36,7 @@ test.describe('Authentication Tests', () => {
         const loginPage = new LoginPage(page)
 
         await homePage.navBar.signInLink.click()
-        await loginPage.login('customer@practicesoftwaretesting.com', 'welcome02')
+        await loginPage.login('customer2@practicesoftwaretesting.com', 'welcome02')
 
         await expect(loginPage.loginError).toContainText('Invalid email or password')
     })
