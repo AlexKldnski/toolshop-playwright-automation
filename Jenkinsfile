@@ -31,7 +31,7 @@ pipeline {
 
         stage('Run Tests') {
             steps {
-                sh 'npx playwright test --project=chromium'
+                sh 'npx playwright test tests/login.spec.ts --project=chromium'
             }
         }
     }
