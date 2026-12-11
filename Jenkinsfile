@@ -12,7 +12,7 @@ pipeline {
             description: 'Select execution environment'
         )
     }
-    
+
     environment {
         CI = 'true'
     }
@@ -32,12 +32,22 @@ pipeline {
         }
 
         stage('Install Browsers') {
+            when {
+                expression {
+                    params.EXECUTION_ENV == 'local'
+                }
+            }
             steps {
                 sh 'npx playwright install'
             }
         }
 
-        stage('Run Tests') {
+        stage('Run Local Tests') {
+            when {
+                expression {
+                    params.EXECUTION_ENV == 'local'
+                }
+            }
             steps {
                 sh 'npx playwright test tests/login.spec.ts --project=chromium'
             }
@@ -57,7 +67,7 @@ pipeline {
                         passwordVariable: 'BROWSERSTACK_ACCESS_KEY'
                     )
                 ]) {
-                    sh 'npx browserstack-node-sdk playwright test tests/login.spec.ts --project=chromium --workers=1 --retries=0'
+                    sh 'npx browserstack-node-sdk playwright test tests/login.spec.ts --workers=1 --retries=0'
                 }
             }
         }
