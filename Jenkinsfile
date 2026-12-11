@@ -5,6 +5,14 @@ pipeline {
         nodejs 'NodeJS'
     }
 
+    parameters {
+        choice(
+            name: 'EXECUTION_ENV',
+            choices: ['local', 'browserstack'],
+            description: 'Select execution environment'
+        )
+    }
+    
     environment {
         CI = 'true'
     }
