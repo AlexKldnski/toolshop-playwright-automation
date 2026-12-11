@@ -27,4 +27,23 @@ test.describe('Product Filters', () => {
             }).toPass()
         })
     })
+
+    test('user can search for products', async ({ page }) => {
+        const homePage = new HomePage(page)
+
+        await test.step('Search for pliers', async () => {
+            await homePage.goto()
+            await homePage.search('pliers')
+        })
+
+        await test.step('All products are pliers', async () => {
+            await expect(async () => {
+                const names = await homePage.productNames.allTextContents()
+                expect(names.length).toBeGreaterThan(0)
+                for (const name of names) {
+                    expect(name.trim()).toContain('Pliers')
+                }
+            }).toPass()
+        })
+    })
 })
