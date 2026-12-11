@@ -34,6 +34,25 @@ pipeline {
                 sh 'npx playwright test tests/login.spec.ts --project=chromium'
             }
         }
+
+        stage('Run BrowserStack Tests') {
+            when {
+                expression {
+                    params.EXECUTION_ENV == 'browserstack'
+                }
+            }
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'browserstack-credentials',
+                        usernameVariable: 'BROWSERSTACK_USERNAME',
+                        passwordVariable: 'BROWSERSTACK_ACCESS_KEY'
+                    )
+                ]) {
+                    sh 'npx browserstack-node-sdk playwright test tests/login.spec.ts --project=chromium --workers=1 --retries=0'
+                }
+            }
+        }
     }
 
     post {
