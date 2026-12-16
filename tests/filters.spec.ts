@@ -30,20 +30,69 @@ test.describe('Product Filters', () => {
 
     test('user can search for products', async ({ page }) => {
         const homePage = new HomePage(page)
+        await homePage.goto()
+        await homePage.search('pliers')
+        await expect(async () => {
+            const names = await homePage.productNames.allTextContents()
+            expect(names.length).toBeGreaterThan(0)
+            for (const name of names) {
+                expect(name.trim()).toContain('Pliers')
+            }
+        }).toPass()
+    })
 
-        await test.step('Search for pliers', async () => {
-            await homePage.goto()
-            await homePage.search('pliers')
-        })
+    test('user can sort products by price', async ({ page }) => {
+        const homePage = new HomePage(page)
+        await homePage.goto()
+        await homePage.sortBy('price,desc')
+        await expect(async () => {
+            const prices = (await homePage.productPrices.allTextContents())
+                .map(p => parseFloat(p.replace(/[^0-9.]/g, '')))
+            expect(prices.length).toBeGreaterThan(0)
+            expect(prices).toEqual([...prices].sort((a, b) => b - a))
+        }).toPass()
+    })
 
-        await test.step('All products are pliers', async () => {
-            await expect(async () => {
-                const names = await homePage.productNames.allTextContents()
-                expect(names.length).toBeGreaterThan(0)
-                for (const name of names) {
-                    expect(name.trim()).toContain('Pliers')
-                }
-            }).toPass()
-        })
+    test('user can paginate through products', async ({ page }) => {
+        const homePage = new HomePage(page)
+        await homePage.goto()
+        const firstPageNames = (await homePage.productNames.allTextContents()).map(n => n.trim())
+        await homePage.goToPage(2)
+
+        await expect(async () => {
+            await expect(homePage.activePageItem).toHaveText('2')
+            const names = (await homePage.productNames.allTextContents()).map(n => n.trim())
+            expect(names.length).toBeGreaterThan(0)
+            expect(names).not.toEqual(firstPageNames)
+        }).toPass()
+    })
+
+    test('user can filter by brand', async ({ page }) => {
+        const homePage = new HomePage(page)
+
+        await homePage.goto()
+        await homePage.brandFilter('MightyCraft Hardware').check()
+
+        await expect(async () => {
+            await expect(homePage.productNames.filter({ hasText: 'Drawer Tool Cabinet' })).toHaveCount(1)
+            await expect(homePage.productNames.filter({ hasText: 'Thor Hammer' })).toHaveCount(0)
+        }).toPass()
+    })
+
+    test('user can filter eco-friendly products', async ({ page }) => {
+        const homePage = new HomePage(page)
+
+        await homePage.goto()
+        await homePage.ecoFriendlyFilter.check()
+
+        await expect(async () => {
+            const names = await homePage.productNames.allTextContents()
+            expect(names.length).toBeGreaterThan(0)
+            const ratings = await homePage.co2RatingLetters.allTextContents()
+            expect(ratings.length).toBe(names.length)
+            for (const rating of ratings) {
+                expect(['A', 'B']).toContain(rating)
+            }
+        }).toPass()
     })
 })
