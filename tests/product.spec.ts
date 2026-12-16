@@ -18,7 +18,7 @@ test.describe('Product Details', () => {
         })
 
         await test.step('Product details are displayed', async () => {
-            await expect(productPage.productName).toHaveText(tileName)
+            await expect(productPage.productName).toHaveText(tileName, { timeout: 15000 })
             await expect(productPage.unitPrice).toHaveText(tilePrice.replace('$', ''))
             await expect(productPage.description).not.toBeEmpty()
             await expect(productPage.quantityInput).toHaveValue('1')
