@@ -10,6 +10,10 @@ Stack: Playwright + TypeScript, Page Object Model, `data-test` selectors.
 | `login.spec.ts` | Title, sign-in (`customer@practicesoftwaretesting.com`/`welcome01` → Jane Doe), invalid credentials, malformed email |
 | `account-registration.spec.ts` | Successful registration (unique timestamped email), required-field errors on empty submit |
 | `filters.spec.ts` | Category filter (Power Tools → Drill), product search |
+| `product.spec.ts` | Product detail navigation (tile → `/product/:id`) |
+| `cart.spec.ts` | Guest cart: add, quantity update, remove, totals |
+| `checkout.spec.ts` | `@smoke` full E2E: sign-in → cart → address → credit card payment → confirmation → invoice first in My Invoices |
+| `guest-checkout.spec.ts` | `@smoke` guest E2E: cart → guest details → address → payment → invoice confirmation |
 
 Established patterns to keep:
 
@@ -32,9 +36,15 @@ Established patterns to keep:
 - [x] Add product → `cart-quantity` badge increments
 - [x] Cart page: line items, quantity update, remove item, total recalculation
 
-### 3. Checkout (`checkout.spec.ts`) — flagship E2E
-- [ ] Login or fresh registration → add product → cart → proceed → confirm address → payment (Bank Transfer) → confirm → invoice confirmation
-- [ ] Invoice visible under My Account → Invoices
+### 3. Checkout — flagship E2E
+
+**Registered customer (`checkout.spec.ts`)**
+- [x] Login → add product → cart → proceed → confirm address → payment (Credit Card) → confirm → invoice confirmation
+- [x] Invoice visible under My Account → Invoices
+
+**Guest (`guest-checkout.spec.ts`)**
+- [x] Add product → cart → "Continue as Guest" (email + name) → billing address → payment → confirm → invoice confirmation
+- [ ] Guest details validation errors on empty submit
 
 ### 4. Account area (`account.spec.ts`)
 - [ ] Sign out (`navBar.signOut()` — already built)
@@ -78,7 +88,8 @@ tests/
   filters.spec.ts              # search + filters + sort + pagination (done)
   product.spec.ts              # detail page (done)
   cart.spec.ts                 # guest cart (done)
-  checkout.spec.ts             # money path E2E
+  checkout.spec.ts             # money path E2E (registered)
+  guest-checkout.spec.ts       # money path E2E (guest)
   account.spec.ts              # profile, favorites, invoices
   contact.spec.ts              # contact form
 pages/
@@ -88,4 +99,4 @@ pages/
 
 ## Next up
 
-Highest-value next test: **checkout happy path** — exercises login, cart, forms, and persistence in one flow; the suite's regression anchor.
+Highest-value next tests: **account area** (sign out, favorites, profile, invoices list) and **contact form** — checkout happy path is now the suite's regression anchor.
