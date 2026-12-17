@@ -14,6 +14,7 @@ Stack: Playwright + TypeScript, Page Object Model, `data-test` selectors.
 | `cart.spec.ts` | Guest cart: add, quantity update, remove, totals |
 | `checkout.spec.ts` | `@smoke` full E2E: sign-in → cart → address → credit card payment → confirmation → invoice first in My Invoices |
 | `guest-checkout.spec.ts` | `@smoke` guest E2E: cart → guest details → address → payment → invoice confirmation |
+| `contact.spec.ts` | `@smoke` guest contact form → success message |
 
 Established patterns to keep:
 
@@ -53,8 +54,8 @@ Established patterns to keep:
 - [ ] Invoices list for demo customer
 
 ### 5. Contact (`contact.spec.ts`)
-- [ ] Guest submits contact form → success message
-- [ ] Logged-in user sees message under My Messages
+- [x] Guest submits contact form → success message
+- [ ] Logged-in user sees message under My Messages — deferred (demo account locked); placeholder in `my-messages.spec.ts`
 
 ### 6. Negative/edge cases
 - [x] Invalid login credentials, malformed email, empty registration submit
@@ -91,7 +92,8 @@ tests/
   checkout.spec.ts             # money path E2E (registered)
   guest-checkout.spec.ts       # money path E2E (guest)
   account.spec.ts              # profile, favorites, invoices
-  contact.spec.ts              # contact form
+  contact.spec.ts              # contact form (guest done)
+  my-messages.spec.ts          # placeholder: logged-in message visibility
 pages/
   + product-page.ts, cart-page.ts, checkout-page.ts,
     contact-page.ts, account/*.ts
