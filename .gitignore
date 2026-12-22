@@ -21,3 +21,6 @@ blob-report/
 
 # local LLM settings
 .devin
+
+# Playwright MCP output
+.playwright-mcp/
