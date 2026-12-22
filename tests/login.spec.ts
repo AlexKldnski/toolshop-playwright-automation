@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import { test, expect } from '@playwright/test'
 import { HomePage } from '../pages/home-page'
 import { LoginPage } from '../pages/login-page'
@@ -34,9 +35,10 @@ test.describe('Authentication Tests', () => {
     test('user cannot sign in with invalid credentials', async ({ page }) => {
         const homePage = new HomePage(page)
         const loginPage = new LoginPage(page)
+        const unregisteredEmail = `unregistered-${randomUUID()}@example.com`
 
         await homePage.navBar.signInLink.click()
-        await loginPage.login('customer2@practicesoftwaretesting.com', 'welcome02')
+        await loginPage.login(unregisteredEmail, 'welcome02')
 
         await expect(loginPage.loginError).toContainText('Invalid email or password')
     })
