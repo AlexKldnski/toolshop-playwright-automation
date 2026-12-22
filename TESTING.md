@@ -15,6 +15,7 @@ Stack: Playwright + TypeScript, Page Object Model, `data-test` selectors.
 | `checkout.spec.ts` | `@smoke` full E2E: sign-in → cart → address → credit card payment → confirmation → invoice first in My Invoices |
 | `guest-checkout.spec.ts` | `@smoke` guest E2E: cart → guest details → address → payment → invoice confirmation |
 | `contact.spec.ts` | `@smoke` guest contact form → success message |
+| `account.spec.ts` | Sign out → login page, `/account` no longer accessible |
 
 Established patterns to keep:
 
@@ -48,7 +49,7 @@ Established patterns to keep:
 - [ ] Guest details validation errors on empty submit
 
 ### 4. Account area (`account.spec.ts`)
-- [ ] Sign out (`navBar.signOut()` — already built)
+- [x] Sign out → redirected to login, `/account` no longer accessible
 - [ ] Favorites: heart a product → My Favorites → remove
 - [ ] Profile update → saved confirmation
 - [ ] Invoices list for demo customer
@@ -91,7 +92,7 @@ tests/
   cart.spec.ts                 # guest cart (done)
   checkout.spec.ts             # money path E2E (registered)
   guest-checkout.spec.ts       # money path E2E (guest)
-  account.spec.ts              # profile, favorites, invoices
+  account.spec.ts              # sign out (done); profile, favorites, invoices
   contact.spec.ts              # contact form (guest done)
   my-messages.spec.ts          # placeholder: logged-in message visibility
 pages/
@@ -101,4 +102,4 @@ pages/
 
 ## Next up
 
-Highest-value next tests: **account area** (sign out, favorites, profile, invoices list) and **contact form** — checkout happy path is now the suite's regression anchor.
+Highest-value next tests: **account area** (favorites, profile, invoices list) and **contact form** — checkout happy path is now the suite's regression anchor.
