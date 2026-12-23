@@ -16,6 +16,7 @@ Stack: Playwright + TypeScript, Page Object Model, `data-test` selectors.
 | `guest-checkout.spec.ts` | `@smoke` guest E2E: cart → guest details → address → payment → invoice confirmation |
 | `contact.spec.ts` | `@smoke` guest contact form → success message |
 | `account.spec.ts` | Sign out → login page, `/account` no longer accessible |
+| `my-messages.spec.ts` | New customer's empty inbox, submitted message in list and details, reply → `IN_PROGRESS` |
 
 Established patterns to keep:
 
@@ -56,7 +57,8 @@ Established patterns to keep:
 
 ### 5. Contact (`contact.spec.ts`)
 - [x] Guest submits contact form → success message
-- [ ] Logged-in user sees message under My Messages — deferred (demo account locked); placeholder in `my-messages.spec.ts`
+- [x] Logged-in user sees message under My Messages (`my-messages.spec.ts`, registers a new user per test)
+- [x] Empty inbox for a new user, reply to a message
 
 ### 6. Negative/edge cases
 - [x] Invalid login credentials, malformed email, empty registration submit
@@ -94,7 +96,7 @@ tests/
   guest-checkout.spec.ts       # money path E2E (guest)
   account.spec.ts              # sign out (done); profile, favorites, invoices
   contact.spec.ts              # contact form (guest done)
-  my-messages.spec.ts          # placeholder: logged-in message visibility
+  my-messages.spec.ts          # logged-in messages: list, details, reply (done)
 pages/
   + product-page.ts, cart-page.ts, checkout-page.ts,
     contact-page.ts, account/*.ts
@@ -102,4 +104,4 @@ pages/
 
 ## Next up
 
-Highest-value next tests: **account area** (favorites, profile, invoices list) and **contact form** — checkout happy path is now the suite's regression anchor.
+Highest-value next tests: **account area** (favorites, profile, invoices list) — checkout happy path is now the suite's regression anchor.

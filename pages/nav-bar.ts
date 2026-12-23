@@ -52,6 +52,11 @@ export class NavBar {
         await this.root.locator(`[data-test="lang-${language}"]`).click()
     }
 
+    async openMyMessages() {
+        await this.userMenuDropdown.click()
+        await this.myMessagesLink.click()
+    }
+
     async signOut() {
         await this.userMenuDropdown.click()
         await this.signOutLink.click()

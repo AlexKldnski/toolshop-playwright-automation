@@ -54,7 +54,6 @@ Tests run against the live public site, so they need network access, and the reg
 - Card payment needs the finish button clicked twice: `CheckoutPage.payWithCreditCard()` clicks it once to pay, then the spec asserts the success message and clicks `finishButton` again to place the order.
 - The seeded customer account (`customer@practicesoftwaretesting.com`) is shared, and `TESTING.md` records it as having been locked. Never submit a wrong password for it; use a different address for invalid-login tests, as `login.spec.ts` does.
 - Locate category filters by label: their `data-test` values contain unstable IDs. Use `HomePage.categoryFilter()` and `brandFilter()`.
-- `tests/my-messages.spec.ts` is a comment-only placeholder, so running it alone fails with "No tests found".
 
 ## Scope and coverage
 

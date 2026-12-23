@@ -2,12 +2,15 @@ import { Locator, Page } from '@playwright/test'
 
 type ContactSubject = 'Customer service' | 'Webmaster' | 'Return' | 'Payments' | 'Warranty' | 'Status of my order'
 
-interface ContactMessage {
+interface CustomerMessage {
+    subject: ContactSubject
+    message: string
+}
+
+interface ContactMessage extends CustomerMessage {
     firstName: string
     lastName: string
     email: string
-    subject: ContactSubject
-    message: string
 }
 
 export class ContactPage {
@@ -15,6 +18,7 @@ export class ContactPage {
     private readonly root: Locator
 
     readonly heading: Locator
+    readonly signedInGreeting: Locator
     readonly firstNameInput: Locator
     readonly lastNameInput: Locator
     readonly emailInput: Locator
@@ -29,6 +33,7 @@ export class ContactPage {
         this.root = page.locator('app-contact')
 
         this.heading = this.root.getByRole('heading', { name: 'Contact' })
+        this.signedInGreeting = this.root.getByText('please fill out this form to submit your message')
         this.firstNameInput = this.root.locator('[data-test="first-name"]')
         this.lastNameInput = this.root.locator('[data-test="last-name"]')
         this.emailInput = this.root.locator('[data-test="email"]')
@@ -43,6 +48,11 @@ export class ContactPage {
         await this.firstNameInput.fill(message.firstName)
         await this.lastNameInput.fill(message.lastName)
         await this.emailInput.fill(message.email)
+        await this.sendMessageAsCustomer(message)
+    }
+
+    // Signed-in customers only get the subject and message fields
+    async sendMessageAsCustomer(message: CustomerMessage) {
         await this.subjectSelect.selectOption({ label: message.subject })
         await this.messageInput.fill(message.message)
         await this.sendButton.click()
